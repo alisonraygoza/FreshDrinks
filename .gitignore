@@ -1,0 +1,16 @@
+# Carpetas de compilación de Maven
+**/target/
+*.jar
+*.war
+*.ear
+
+# Archivos específicos de NetBeans (configuraciones locales)
+**/nbproject/private/
+**/nbbuild/
+**/dist/
+**/nbdist/
+.nb-gradle/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
