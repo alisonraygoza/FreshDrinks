@@ -4,6 +4,8 @@
 
 package gis.proyectopoe;
 
+import Proyecto.Inicio;
+
 /**
  *
  * @author aliso
@@ -11,6 +13,6 @@ package gis.proyectopoe;
 public class main {
 
     public static void main(String[] args) {
-        new inicioSesion().setVisible(true);
+        new Inicio().setVisible(true);
     }
 }
