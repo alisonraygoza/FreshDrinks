@@ -27,7 +27,7 @@ public class MenuBarista extends javax.swing.JInternalFrame {
         setBorder(BorderFactory.createEmptyBorder());
         
         Diseño.inicializarmenubar(jmenubar,getClass(),"Barista");
-        Diseño.inicializarmenus(jmenu1,jmenu2,jmenu3);
+        Diseño.inicializarmenus(jmenu1,jmenu2,jmenu3, jMenu1); 
         Diseño.inicializarmenuitems(jMenuItem1, jMenuItem3, jMenuItem4, 
                 jMenuItem5, jMenuItem6);
         
@@ -65,6 +65,7 @@ public class MenuBarista extends javax.swing.JInternalFrame {
         jmenu3 = new javax.swing.JMenu();
         jMenuItem5 = new javax.swing.JMenuItem();
         jMenuItem6 = new javax.swing.JMenuItem();
+        jMenu1 = new javax.swing.JMenu();
 
         jmenubar.setBackground(new java.awt.Color(69, 21, 27));
         jmenubar.setForeground(new java.awt.Color(69, 21, 27));
@@ -111,6 +112,14 @@ public class MenuBarista extends javax.swing.JInternalFrame {
 
         jmenubar.add(jmenu3);
 
+        jMenu1.setText("Cerrar sesion");
+        jMenu1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jMenu1MouseClicked(evt);
+            }
+        });
+        jmenubar.add(jMenu1);
+
         setJMenuBar(jmenubar);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -134,25 +143,29 @@ public class MenuBarista extends javax.swing.JInternalFrame {
     private void jMenuItem5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem5ActionPerformed
         // TODO add your handling code here:
         VerInventario ventanaInventario = new VerInventario(this.inicio, this.barista);
-        Diseño.inicializar(ventanaInventario);
-        this.inicio.getJdesk().add(ventanaInventario);
-        ventanaInventario.setVisible(true);
-        Diseño.inicializarInternal(this.inicio, this.inicio.getJdesk(), ventanaInventario);
-        this.dispose();
+        abrirVentana(ventanaInventario);
     }//GEN-LAST:event_jMenuItem5ActionPerformed
 
     private void jMenuItem6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem6ActionPerformed
         // TODO add your handling code here:
         GestionInventario ventanaGestion = new GestionInventario(this.inicio, this.barista);
-        Diseño.inicializar(ventanaGestion);
-        this.inicio.getJdesk().add(ventanaGestion);
-        ventanaGestion.setVisible(true);
-        Diseño.inicializarInternal(this.inicio, this.inicio.getJdesk(), ventanaGestion);
-        this.dispose();
+        abrirVentana(ventanaGestion);
     }//GEN-LAST:event_jMenuItem6ActionPerformed
 
+    private void jMenu1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jMenu1MouseClicked
+        // TODO add your handling code here:
+        this.dispose();
+    }//GEN-LAST:event_jMenu1MouseClicked
 
+    private void abrirVentana(javax.swing.JInternalFrame ventana) {
+        Diseño.inicializar(ventana);
+        this.inicio.getJdesk().add(ventana);
+        ventana.setVisible(true);
+        Diseño.inicializarInternal(this.inicio, this.inicio.getJdesk(), ventana);
+        this.dispose(); // Cerramos el MenuBarista para que no se encime
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JMenu jMenu1;
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JMenuItem jMenuItem3;
     private javax.swing.JMenuItem jMenuItem4;

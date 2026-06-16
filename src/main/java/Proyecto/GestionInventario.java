@@ -24,8 +24,8 @@ public class GestionInventario extends javax.swing.JInternalFrame {
         initComponents();
         this.inicio = inicio;
         this.barista = b;
-        setBorder(BorderFactory.createEmptyBorder());       
-        Diseño.inicializar(this);       
+        setBorder(BorderFactory.createEmptyBorder());        
+        Diseño.inicializar(this);        
         Diseño.inicializarmenubar(jmenubar, getClass(), "Barista");
         Diseño.inicializarmenus(jMenu2, jmenu3);
         Diseño.inicializarmenuitems(jMenuItem5, jMenuItem6);
@@ -57,8 +57,8 @@ public class GestionInventario extends javax.swing.JInternalFrame {
         Diseño.formatearBotonFormulario(jButton3);
         Diseño.formatearBotonFormulario(jButton4);
         Diseño.formatearBotonFormulario(jButton5);
-        configurarCombosYBotones();
-        cargarIDs();
+
+        new GestionInventarioControlador(this, this.inicio);
     }
     public GestionInventario(Inicio inicio, Administrador a) {
         initComponents();
@@ -84,8 +84,8 @@ public class GestionInventario extends javax.swing.JInternalFrame {
         Diseño.formatearBotonFormulario(jButton3);
         Diseño.formatearBotonFormulario(jButton4);
         Diseño.formatearBotonFormulario(jButton5);
-        configurarCombosYBotones();
-        cargarIDs();
+
+        new GestionInventarioControlador(this, this.inicio);
     }
 
     /**
@@ -512,33 +512,6 @@ public class GestionInventario extends javax.swing.JInternalFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
-        try {
-            int id = Integer.parseInt(jTextField1.getText().trim());
-            String nombre = jTextField2.getText().trim();
-            double cantDisp = Double.parseDouble(jTextField3.getText().trim());
-            double cantUso = Double.parseDouble(jTextField4.getText().trim());
-            String fecha = jTextField5.getText().trim();
-            
-            // EXTRAEMOS LAS UNIDADES DE LOS COMBOBOX (Pestaña Agregar)
-            String uniDisp = jComboBox1.getSelectedItem().toString();
-            String uniUso = jComboBox2.getSelectedItem().toString();
-            
-            // NOTA: Asegúrate de actualizar el constructor de 'Ingredientes' para recibir estos dos Strings
-            Ingredientes nuevo = new Ingredientes(id, nombre, cantDisp, uniDisp, cantUso, uniUso, fecha);
-            this.inicio.getModeloInventario().agregarIngrediente(nuevo);
-            
-            javax.swing.JOptionPane.showMessageDialog(this, "Ingrediente registrado con éxito.", "Éxito", javax.swing.JOptionPane.INFORMATION_MESSAGE);
-            
-            // Limpiamos los campos
-            jTextField1.setText(""); jTextField2.setText(""); jTextField3.setText(""); 
-            jTextField4.setText(""); jTextField5.setText("");
-            jComboBox1.setSelectedIndex(0); jComboBox2.setSelectedIndex(0);
-            
-            cargarIDs(); 
-            
-        } catch (Exception e) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Error: Verifica que los ID y cantidades sean números válidos.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
-        }
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
@@ -547,75 +520,18 @@ public class GestionInventario extends javax.swing.JInternalFrame {
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         // TODO add your handling code here:
-        if (jComboBox5.getSelectedItem() == null) return;
-        
-        try {
-            int idMod = Integer.parseInt(jComboBox5.getSelectedItem().toString());
-            Nodo<Ingredientes> actual = this.inicio.getModeloInventario().getListaIngredientes().getLista();
-            
-            while (actual != null) {
-                if (actual.getValor().getIdIngrediente() == idMod) {
-                    actual.getValor().setNombre(jTextField7.getText().trim());
-                    actual.getValor().setCantDisponible(Double.parseDouble(jTextField8.getText().trim()));
-                    actual.getValor().setCantAUtilizar(Double.parseDouble(jTextField9.getText().trim()));
-                    actual.getValor().setActualizado(jTextField10.getText().trim());
-                    
-                    // ACTUALIZAMOS LAS UNIDADES EN EL OBJETO (Pestaña Modificar)
-                    actual.getValor().setUnidadDisponible(jComboBox3.getSelectedItem().toString());
-                    actual.getValor().setUnidadUso(jComboBox4.getSelectedItem().toString());
-                    
-                    javax.swing.JOptionPane.showMessageDialog(this, "Ingrediente actualizado con éxito.", "Éxito", javax.swing.JOptionPane.INFORMATION_MESSAGE);
-                    break;
-                }
-                actual = actual.getSig();
-            }
-        } catch (Exception e) {
-             javax.swing.JOptionPane.showMessageDialog(this, "Verifica los datos numéricos.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
-        }
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         // TODO add your handling code here:
-        int index = jComboBox5.getSelectedIndex();
-        if (index < jComboBox5.getItemCount() - 1) {
-            jComboBox5.setSelectedIndex(index + 1);
-            jButton5.doClick(); // Clic fantasma automático a "Buscar"
-        }
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
         // TODO add your handling code here:
-        int index = jComboBox5.getSelectedIndex();
-        if (index > 0) {
-            jComboBox5.setSelectedIndex(index - 1);
-            jButton5.doClick(); // Clic fantasma automático a "Buscar"
-        }
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
         // TODO add your handling code here:
-        if (jComboBox5.getSelectedItem() == null) return;
-        
-        int idBusqueda = Integer.parseInt(jComboBox5.getSelectedItem().toString());
-        Nodo<Ingredientes> actual = this.inicio.getModeloInventario().getListaIngredientes().getLista();
-        
-        while (actual != null) {
-            if (actual.getValor().getIdIngrediente() == idBusqueda) {
-                // CARGAMOS LOS TEXTOS
-                jTextField7.setText(actual.getValor().getNombre());
-                jTextField8.setText(String.valueOf(actual.getValor().getCantDisponible()));
-                jTextField9.setText(String.valueOf(actual.getValor().getCantAUtilizar()));
-                jTextField10.setText(actual.getValor().getActualizado());
-                
-                // CARGAMOS LAS UNIDADES EN LOS COMBOBOX
-                // Esto hará que el ComboBox salte visualmente a "kg", "L", o lo que tenga guardado
-                jComboBox3.setSelectedItem(actual.getValor().getUnidadDisponible());
-                jComboBox4.setSelectedItem(actual.getValor().getUnidadUso());
-                
-                break;
-            }
-            actual = actual.getSig();
-        }
     }//GEN-LAST:event_jButton5ActionPerformed
 
     private void jMenu2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jMenu2MouseClicked
@@ -625,7 +541,7 @@ public class GestionInventario extends javax.swing.JInternalFrame {
             abrirVentana(menuB);
         } 
         else if (this.admin != null) {
-            MenuAdmin menuA = new MenuAdmin(this.inicio, this.admin); // Cambia MenuAdmin al nombre real de tu clase
+            MenuAdmin menuA = new MenuAdmin(this.inicio, this.admin); 
             abrirVentana(menuA);
         }
     }//GEN-LAST:event_jMenu2MouseClicked
@@ -638,7 +554,6 @@ public class GestionInventario extends javax.swing.JInternalFrame {
     /**
      * @param args the command line arguments
      */
-
     private void abrirVentana(javax.swing.JInternalFrame ventana) {
         Diseño.inicializar(ventana); 
         this.inicio.getJdesk().add(ventana);
@@ -646,39 +561,31 @@ public class GestionInventario extends javax.swing.JInternalFrame {
         Diseño.inicializarInternal(this.inicio, this.inicio.getJdesk(), ventana);
         this.dispose(); // Cierra la ventana actual
     }
-    private void configurarCombosYBotones() {
-        // Configuramos las unidades de medida (puedes cambiarlas a tu gusto)
-        String[] unidades = {"L", "ml", "kg", "g", "pz"};
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(unidades));
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(unidades));
-        jComboBox3.setModel(new javax.swing.DefaultComboBoxModel<>(unidades));
-        jComboBox4.setModel(new javax.swing.DefaultComboBoxModel<>(unidades));
-        
-        // Corregimos el texto del botón 2 que decía "Agregar" en la pestaña "Modificar"
-        jButton2.setText("Guardar"); 
-    }
-
-    private void cargarIDs() {
-        jComboBox5.removeAllItems(); // Limpiamos la lista
-        
-        // Recorremos la lista enlazada de tu inventario
-        Nodo<Ingredientes> actual = this.inicio.getModeloInventario().getListaIngredientes().getLista();
-        while (actual != null) {
-            // Añadimos el ID al combo box
-            jComboBox5.addItem(String.valueOf(actual.getValor().getIdIngrediente()));
-            actual = actual.getSig();
-        }
-        
-        // --- LA MAGIA: Auto-cargar el primer elemento ---
-        if (jComboBox5.getItemCount() > 0) {
-            jComboBox5.setSelectedIndex(0); // Selecciona el primero de la lista
-            jButton5.doClick(); // Presiona el botón "Buscar" por ti para llenar los datos
-        } else {
-            // Si no hay ingredientes, limpiamos las cajas grises
-            jTextField7.setText(""); jTextField8.setText(""); 
-            jTextField9.setText(""); jTextField10.setText("");
-        }
-    }
+    // Botones
+    public javax.swing.JButton getBtnAgregar() { return jButton1; }
+    public javax.swing.JButton getBtnGuardar() { return jButton2; }
+    public javax.swing.JButton getBtnSiguiente() { return jButton3; }
+    public javax.swing.JButton getBtnAnterior() { return jButton4; }
+    public javax.swing.JButton getBtnBuscar() { return jButton5; }
+    
+    // Entradas Pestaña 1 (Agregar)
+    public javax.swing.JTextField getTxtIdAgregar() { return jTextField1; }
+    public javax.swing.JTextField getTxtNombreAgregar() { return jTextField2; }
+    public javax.swing.JTextField getTxtCantDispAgregar() { return jTextField3; }
+    public javax.swing.JComboBox<String> getComboUniDispAgregar() { return jComboBox1; }
+    public javax.swing.JTextField getTxtCantUsoAgregar() { return jTextField4; }
+    public javax.swing.JComboBox<String> getComboUniUsoAgregar() { return jComboBox2; }
+    public javax.swing.JTextField getTxtFechaAgregar() { return jTextField5; }
+    
+    // Entradas Pestaña 2 (Modificar)
+    public javax.swing.JComboBox<String> getComboIdMod() { return jComboBox5; }
+    public javax.swing.JTextField getTxtNombreMod() { return jTextField7; }
+    public javax.swing.JTextField getTxtCantDispMod() { return jTextField8; }
+    public javax.swing.JComboBox<String> getComboUniDispMod() { return jComboBox3; }
+    public javax.swing.JTextField getTxtCantUsoMod() { return jTextField9; }
+    public javax.swing.JComboBox<String> getComboUniUsoMod() { return jComboBox4; }
+    public javax.swing.JTextField getTxtFechaMod() { return jTextField10; }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
