@@ -10,37 +10,33 @@ package Proyecto;
  *
  * @author Uriel
  */
-public class Nodo {
-    private int valor;
-    private Nodo sig;
+public class Nodo<T> {
+    private T valor;
+    private Nodo<T> sig;
     
-    public Nodo(int n) {
-    this.valor = n;
-    this.sig   = null;
-}
+    public Nodo(T n) {
+        this.valor = n;
+        this.sig   = null;
+    }
 
-    public Nodo(int v, Nodo N) {
+    public Nodo(T v, Nodo<T> N) {
         this.valor = v;
         this.sig   = N;
     }
 
-    public int getValor() {
+    public T getValor() {
         return valor;
     }
 
-    public void setValor(int valor) {
+    public void setValor(T valor) {
         this.valor = valor;
     }
 
-    public Nodo getSig() {
+    public Nodo<T> getSig() {
         return sig;
     }
 
-    public void setSig(Nodo sig) {
+    public void setSig(Nodo<T> sig) {
         this.sig = sig;
     }
-    
-    
-    
-    
 }

@@ -10,89 +10,76 @@ package Proyecto;
  *
  * @author Uriel
  */
-public class Cola {
+public class Cola<T> {
     
-    private Nodo cola;
+    private Nodo<T> cola;
     
     public Cola(){
         cola = null;
     }
     
-    public void encolar(int v){
-        Nodo nuevo = new Nodo(v);
+    public void encolar(T v){
+        Nodo<T> nuevo = new Nodo<>(v);
         
         if(cola == null){
             cola = nuevo;
-        }
-        else{
-            Nodo aux = cola;
-            
+        } else {
+            Nodo<T> aux = cola;
             while(aux.getSig() != null){
                 aux = aux.getSig();
             }
-            
             aux.setSig(nuevo);
         }
     }
     
-    public String buscar(int valorBuscado){
-        
+    public String buscar(T valorBuscado){
         if(cola == null){
             return "La cola está vacía";
         }
         
-        Nodo aux = cola;
+        Nodo<T> aux = cola;
         String encontrados = "";
         boolean existe = false;
         
         while(aux != null){
-            
-            if(aux.getValor()==valorBuscado){
-                encontrados += aux.getValor() + " ";
+            if(aux.getValor().equals(valorBuscado)){
+                encontrados += aux.getValor().toString() + " ";
                 existe = true;
             }
-            
             aux = aux.getSig();
         }
         
         if(existe){
             return "Valor encontrado: " + encontrados;
-        }
-        else{
+        } else {
             return "El valor no se encontró en la cola";
         }
     }
     
     public String desencolar(){
-        
         if(cola == null){
             return "La cola está vacía";
         }
         
-        int eliminado = cola.getValor();
+        T eliminado = cola.getValor();
         cola = cola.getSig();
         
-        return "Elemento eliminado";
+        return "Elemento eliminado: " + eliminado.toString();
     }
     
     public String recorrer(){
-        
         if(cola == null){
             return "La cola está vacía";
         }
         
-        Nodo aux = cola;
+        Nodo<T> aux = cola;
         String datos = "";
         
         while(aux != null){
-            datos += aux.getValor() + " , ";
+            datos += aux.getValor().toString() + " , ";
             aux = aux.getSig();
         }
         
-       
-        
         return datos;
     }
-    
-    
 }

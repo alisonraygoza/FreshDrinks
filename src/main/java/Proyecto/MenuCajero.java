@@ -58,10 +58,10 @@ public class MenuCajero extends javax.swing.JInternalFrame {
         jmenubar = new javax.swing.JMenuBar();
         jmenu1 = new javax.swing.JMenu();
         jMenuItem1 = new javax.swing.JMenuItem();
-        jmenu2 = new javax.swing.JMenu();
-        jMenuItem3 = new javax.swing.JMenuItem();
         jmenu3 = new javax.swing.JMenu();
         jMenuItem5 = new javax.swing.JMenuItem();
+        jmenu2 = new javax.swing.JMenu();
+        jMenuItem3 = new javax.swing.JMenuItem();
 
         jmenubar.setBackground(new java.awt.Color(69, 21, 27));
         jmenubar.setForeground(new java.awt.Color(69, 21, 27));
@@ -78,19 +78,19 @@ public class MenuCajero extends javax.swing.JInternalFrame {
 
         jmenubar.add(jmenu1);
 
-        jmenu2.setText("Cobrar");
-
-        jMenuItem3.setText("Cobrar");
-        jmenu2.add(jMenuItem3);
-
-        jmenubar.add(jmenu2);
-
         jmenu3.setText("Tickets");
 
         jMenuItem5.setText("Ver Tickets");
         jmenu3.add(jMenuItem5);
 
         jmenubar.add(jmenu3);
+
+        jmenu2.setText("Cobrar");
+
+        jMenuItem3.setText("Cobrar");
+        jmenu2.add(jMenuItem3);
+
+        jmenubar.add(jmenu2);
 
         setJMenuBar(jmenubar);
 
