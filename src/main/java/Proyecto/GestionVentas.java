@@ -16,6 +16,7 @@ public class GestionVentas extends javax.swing.JInternalFrame {
 
     Inicio inicio; 
     Cajero c;
+    Double totalVenta; 
     /**
      * Creates new form GestionVentas
      */
@@ -42,6 +43,7 @@ public class GestionVentas extends javax.swing.JInternalFrame {
 
         Diseño.formatearBotonFormulario(JBTregistrar);
         Diseño.formatearBotonFormulario(JBTagregar);
+        JLBtotal.setText(totalVenta+"$");
     }
 
     /**
@@ -124,9 +126,9 @@ public class GestionVentas extends javax.swing.JInternalFrame {
 
         JCBpedido.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Cafe", "Refresco" }));
 
-        JTFprecio.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                JTFprecioActionPerformed(evt);
+        JTFprecio.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                JTFprecioKeyTyped(evt);
             }
         });
 
@@ -268,7 +270,7 @@ public class GestionVentas extends javax.swing.JInternalFrame {
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 706, Short.MAX_VALUE)
+            .addGap(0, 747, Short.MAX_VALUE)
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -298,8 +300,8 @@ public class GestionVentas extends javax.swing.JInternalFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(27, 27, 27)
-                .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 706, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(68, Short.MAX_VALUE))
+                .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 747, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(27, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -315,10 +317,6 @@ public class GestionVentas extends javax.swing.JInternalFrame {
     private void JTFnombreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JTFnombreActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_JTFnombreActionPerformed
-
-    private void JTFprecioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JTFprecioActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_JTFprecioActionPerformed
 
     private void JBTregistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JBTregistrarActionPerformed
         // TODO add your handling code here:
@@ -351,6 +349,10 @@ public class GestionVentas extends javax.swing.JInternalFrame {
 
     private void JTFnombreKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_JTFnombreKeyPressed
         // TODO add your handling code here:
+        char enter = (char) evt.getExtendedKeyCode();
+        if(enter == KeyEvent.VK_ENTER){
+            JTFprecio.requestFocus();
+        }
     }//GEN-LAST:event_JTFnombreKeyPressed
 
     private void JTFnombreKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_JTFnombreKeyTyped
@@ -364,6 +366,17 @@ public class GestionVentas extends javax.swing.JInternalFrame {
             evt.consume();
         }
     }//GEN-LAST:event_JTFnombreKeyTyped
+
+    private void JTFprecioKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_JTFprecioKeyTyped
+        // TODO add your handling code here:
+        char c = evt.getKeyChar();
+        char letra = evt.getKeyChar();
+        if(!Character.isDigit(letra)){
+            evt.consume();
+        }else if(JTFid.getText().length() > 10){
+            evt.consume();
+        }
+    }//GEN-LAST:event_JTFprecioKeyTyped
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
