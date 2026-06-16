@@ -22,7 +22,6 @@ public class VerInventario extends javax.swing.JInternalFrame {
      */
     public VerInventario(Inicio inicio, Barista b) {
         initComponents();
-        
         this.inicio = inicio;
         this.barista = b;
         setBorder(BorderFactory.createEmptyBorder());
@@ -30,8 +29,10 @@ public class VerInventario extends javax.swing.JInternalFrame {
         Diseño.inicializar(this); 
         
         Diseño.inicializarmenubar(jmenubar,getClass(),"Barista");
-        Diseño.inicializarmenus(jMenu2,jmenu3);
+        // Asegúrate de que jmenu1, jmenu2, etc. correspondan a los nombres en tu vista de NetBeans
+        Diseño.inicializarmenus(jMenu2,jmenu3); 
         Diseño.inicializarmenuitems(jMenuItem5, jMenuItem6);
+        
         JLabel turno = new JLabel(barista.getTurno());
         turno.setForeground(new java.awt.Color(251, 222, 156));
         turno.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 15, 0, 15));
@@ -52,9 +53,17 @@ public class VerInventario extends javax.swing.JInternalFrame {
         this.inicio = inicio;
         this.admin = a;
         setBorder(BorderFactory.createEmptyBorder());
+        
+        Diseño.inicializar(this); // <-- Añadido para que el admin también tenga el fondo
+        
         Diseño.inicializarmenubar(jmenubar,getClass(),"Administrador");
         Diseño.inicializarmenus(jMenu2,jmenu3);
         Diseño.inicializarmenuitems(jMenuItem5, jMenuItem6);
+        
+        cargarTablaInventario();
+        
+        // --- APLICAR DISEÑO A LA BARRA DE BÚSQUEDA ---
+        Diseño.formatearBarraBusqueda(panelBuscador, lblBuscar, txtBuscar, btnBuscar);
     }
     private void cargarTablaInventario() {
         Diseño.formatearTabla(tablaInventario);
@@ -187,6 +196,11 @@ public class VerInventario extends javax.swing.JInternalFrame {
         jmenubar.add(jmenu3);
 
         jMenu2.setText("Menu");
+        jMenu2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jMenu2MouseClicked(evt);
+            }
+        });
         jMenu2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenu2ActionPerformed(evt);
@@ -221,35 +235,57 @@ public class VerInventario extends javax.swing.JInternalFrame {
 
     private void txtBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBuscarActionPerformed
         // TODO add your handling code here:
+        btnBuscar.doClick();
     }//GEN-LAST:event_txtBuscarActionPerformed
 
     private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
         // TODO add your handling code here:
         String textoBuscado = txtBuscar.getText().trim();
-        javax.swing.table.TableRowSorter<?> sorter = (javax.swing.table.TableRowSorter<?>) tablaInventario.getRowSorter();
-        if (textoBuscado.length() == 0) {
-            sorter.setRowFilter(null); // Si está vacío, muestra todo
+        javax.swing.table.TableRowSorter<?> sorter = (javax.swing.table.TableRowSorter<?>) tablaInventario.getRowSorter();    
+        if (textoBuscado.isEmpty()) {
+            sorter.setRowFilter(null); 
         } else {
-            sorter.setRowFilter(javax.swing.RowFilter.regexFilter("(?i)" + textoBuscado, 1));
+            sorter.setRowFilter(javax.swing.RowFilter.regexFilter("(?i)" + java.util.regex.Pattern.quote(textoBuscado), 1));
         }
     }//GEN-LAST:event_btnBuscarActionPerformed
 
     private void jMenuItem5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem5ActionPerformed
         // TODO add your handling code here:
+        cargarTablaInventario();
     }//GEN-LAST:event_jMenuItem5ActionPerformed
 
     private void jMenuItem6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem6ActionPerformed
         // TODO add your handling code here:
+        GestionInventario ventanaGestion = new GestionInventario(this.inicio, this.barista);
+        abrirVentana(ventanaGestion);
     }//GEN-LAST:event_jMenuItem6ActionPerformed
 
     private void jMenu2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenu2ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jMenu2ActionPerformed
 
+    private void jMenu2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jMenu2MouseClicked
+        // TODO add your handling code here:
+        if (this.barista != null) {
+            MenuBarista menuB = new MenuBarista(this.inicio, this.barista);
+            abrirVentana(menuB);
+        } 
+        else if (this.admin != null) {
+            MenuAdmin menuA = new MenuAdmin(this.inicio, this.admin);
+            abrirVentana(menuA);
+        }
+    }//GEN-LAST:event_jMenu2MouseClicked
+
     /**
      * @param args the command line arguments
      */
-
+    private void abrirVentana(javax.swing.JInternalFrame ventana) {
+        Diseño.inicializar(ventana); 
+        this.inicio.getJdesk().add(ventana);
+        ventana.setVisible(true);
+        Diseño.inicializarInternal(this.inicio, this.inicio.getJdesk(), ventana);
+        this.dispose();
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBuscar;
     private javax.swing.JMenu jMenu2;

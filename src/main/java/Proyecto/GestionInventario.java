@@ -57,6 +57,35 @@ public class GestionInventario extends javax.swing.JInternalFrame {
         Diseño.formatearBotonFormulario(jButton3);
         Diseño.formatearBotonFormulario(jButton4);
         Diseño.formatearBotonFormulario(jButton5);
+        configurarCombosYBotones();
+        cargarIDs();
+    }
+    public GestionInventario(Inicio inicio, Administrador a) {
+        initComponents();
+        this.inicio = inicio;
+        this.admin = a;
+        setBorder(BorderFactory.createEmptyBorder());
+        
+        Diseño.inicializar(this); 
+        
+        Diseño.inicializarmenubar(jmenubar, getClass(), "Administrador");
+        Diseño.inicializarmenus(jMenu2, jmenu3);
+        Diseño.inicializarmenuitems(jMenuItem5, jMenuItem6);
+        
+        Diseño.formatearPestañas(jTabbedPane1, "/Proyecto/imgsproy/burbujas.png", jPanel1, jPanel2, jPanel3);
+        Diseño.formatearEtiquetasFormulario(jLabel2, jLabel3, jLabel4, jLabel5, jLabel6, jLabel7); 
+        Diseño.formatearEtiquetasFormulario(jLabel8, jLabel9, jLabel10, jLabel11, jLabel12, jLabel13); 
+        Diseño.formatearEntradasFormulario(
+            jTextField1, jTextField2, jTextField3, jTextField4, jTextField5, jComboBox1, jComboBox2,
+            jTextField7, jTextField8, jTextField9, jTextField10, jComboBox3, jComboBox4, jComboBox5 
+        );
+        Diseño.formatearBotonFormulario(jButton1);
+        Diseño.formatearBotonFormulario(jButton2);
+        Diseño.formatearBotonFormulario(jButton3);
+        Diseño.formatearBotonFormulario(jButton4);
+        Diseño.formatearBotonFormulario(jButton5);
+        configurarCombosYBotones();
+        cargarIDs();
     }
 
     /**
@@ -109,7 +138,7 @@ public class GestionInventario extends javax.swing.JInternalFrame {
         jMenuItem6 = new javax.swing.JMenuItem();
         jMenu2 = new javax.swing.JMenu();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jLabel2.setText("Registrar ingrediente");
@@ -193,13 +222,13 @@ public class GestionInventario extends javax.swing.JInternalFrame {
                         .addGap(2, 2, 2)))
                 .addGap(21, 21, 21))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addGap(101, 101, 101)
-                .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, 320, Short.MAX_VALUE)
-                .addGap(85, 85, 85))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addGap(143, 143, 143)
                 .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(142, 142, 142))
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(139, 139, 139)
+                .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(146, 146, 146))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -228,7 +257,7 @@ public class GestionInventario extends javax.swing.JInternalFrame {
                     .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(14, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Agregar", jPanel1);
@@ -266,7 +295,7 @@ public class GestionInventario extends javax.swing.JInternalFrame {
         jTextField10.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
 
         jButton2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jButton2.setText("Agregar");
+        jButton2.setText("Modificar");
         jButton2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton2ActionPerformed(evt);
@@ -299,55 +328,56 @@ public class GestionInventario extends javax.swing.JInternalFrame {
 
         jComboBox5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jComboBox5.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBox5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jComboBox5ActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGap(18, 18, 18)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel3Layout.createSequentialGroup()
-                        .addComponent(jLabel11)
+                .addGap(12, 12, 12)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(jButton4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jTextField8, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jComboBox3, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(jButton3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jButton5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(jLabel13, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel12, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel11, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel3Layout.createSequentialGroup()
-                                .addComponent(jLabel13)
+                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jTextField8)
+                                    .addComponent(jTextField9))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jTextField10))
+                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jComboBox3, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jComboBox4, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                            .addComponent(jTextField10)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                        .addComponent(jLabel9)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jComboBox5, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel3Layout.createSequentialGroup()
-                                .addComponent(jLabel12)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jTextField9, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jComboBox4, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(jLabel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGap(106, 106, 106))
                             .addGroup(jPanel3Layout.createSequentialGroup()
-                                .addComponent(jLabel9)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jComboBox5, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(jLabel10)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(21, 21, 21))))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jLabel8)
-                .addGap(85, 85, 85))
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGap(12, 12, 12)
-                .addComponent(jButton4)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jButton2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jButton3)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jButton5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                 .addGap(21, 21, 21))
         );
         jPanel3Layout.setVerticalGroup(
@@ -388,21 +418,21 @@ public class GestionInventario extends javax.swing.JInternalFrame {
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 506, Short.MAX_VALUE)
+            .addGap(0, 508, Short.MAX_VALUE)
             .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(jPanel2Layout.createSequentialGroup()
-                    .addGap(0, 0, Short.MAX_VALUE)
-                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(0, 0, Short.MAX_VALUE)))
+                    .addContainerGap()
+                    .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addContainerGap()))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 301, Short.MAX_VALUE)
+            .addGap(0, 313, Short.MAX_VALUE)
             .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(jPanel2Layout.createSequentialGroup()
-                    .addGap(0, 0, Short.MAX_VALUE)
+                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(0, 0, Short.MAX_VALUE)))
+                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
         );
 
         jTabbedPane1.addTab("Modificar", jPanel2);
@@ -431,6 +461,11 @@ public class GestionInventario extends javax.swing.JInternalFrame {
         jmenubar.add(jmenu3);
 
         jMenu2.setText("Menu");
+        jMenu2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jMenu2MouseClicked(evt);
+            }
+        });
         jMenu2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenu2ActionPerformed(evt);
@@ -451,10 +486,10 @@ public class GestionInventario extends javax.swing.JInternalFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(31, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(16, 16, 16)
                 .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 328, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(16, 16, 16))
+                .addContainerGap(31, Short.MAX_VALUE))
         );
 
         pack();
@@ -462,6 +497,9 @@ public class GestionInventario extends javax.swing.JInternalFrame {
 
     private void jMenuItem5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem5ActionPerformed
         // TODO add your handling code here:
+        VerInventario ventanaVer = new VerInventario(this.inicio, this.barista != null ? this.barista : null);
+        if (this.admin != null) ventanaVer = new VerInventario(this.inicio, this.admin);
+        abrirVentana(ventanaVer);
     }//GEN-LAST:event_jMenuItem5ActionPerformed
 
     private void jMenuItem6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem6ActionPerformed
@@ -474,6 +512,33 @@ public class GestionInventario extends javax.swing.JInternalFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
+        try {
+            int id = Integer.parseInt(jTextField1.getText().trim());
+            String nombre = jTextField2.getText().trim();
+            double cantDisp = Double.parseDouble(jTextField3.getText().trim());
+            double cantUso = Double.parseDouble(jTextField4.getText().trim());
+            String fecha = jTextField5.getText().trim();
+            
+            // EXTRAEMOS LAS UNIDADES DE LOS COMBOBOX (Pestaña Agregar)
+            String uniDisp = jComboBox1.getSelectedItem().toString();
+            String uniUso = jComboBox2.getSelectedItem().toString();
+            
+            // NOTA: Asegúrate de actualizar el constructor de 'Ingredientes' para recibir estos dos Strings
+            Ingredientes nuevo = new Ingredientes(id, nombre, cantDisp, uniDisp, cantUso, uniUso, fecha);
+            this.inicio.getModeloInventario().agregarIngrediente(nuevo);
+            
+            javax.swing.JOptionPane.showMessageDialog(this, "Ingrediente registrado con éxito.", "Éxito", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            
+            // Limpiamos los campos
+            jTextField1.setText(""); jTextField2.setText(""); jTextField3.setText(""); 
+            jTextField4.setText(""); jTextField5.setText("");
+            jComboBox1.setSelectedIndex(0); jComboBox2.setSelectedIndex(0);
+            
+            cargarIDs(); 
+            
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error: Verifica que los ID y cantidades sean números válidos.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
@@ -482,24 +547,138 @@ public class GestionInventario extends javax.swing.JInternalFrame {
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         // TODO add your handling code here:
+        if (jComboBox5.getSelectedItem() == null) return;
+        
+        try {
+            int idMod = Integer.parseInt(jComboBox5.getSelectedItem().toString());
+            Nodo<Ingredientes> actual = this.inicio.getModeloInventario().getListaIngredientes().getLista();
+            
+            while (actual != null) {
+                if (actual.getValor().getIdIngrediente() == idMod) {
+                    actual.getValor().setNombre(jTextField7.getText().trim());
+                    actual.getValor().setCantDisponible(Double.parseDouble(jTextField8.getText().trim()));
+                    actual.getValor().setCantAUtilizar(Double.parseDouble(jTextField9.getText().trim()));
+                    actual.getValor().setActualizado(jTextField10.getText().trim());
+                    
+                    // ACTUALIZAMOS LAS UNIDADES EN EL OBJETO (Pestaña Modificar)
+                    actual.getValor().setUnidadDisponible(jComboBox3.getSelectedItem().toString());
+                    actual.getValor().setUnidadUso(jComboBox4.getSelectedItem().toString());
+                    
+                    javax.swing.JOptionPane.showMessageDialog(this, "Ingrediente actualizado con éxito.", "Éxito", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+                    break;
+                }
+                actual = actual.getSig();
+            }
+        } catch (Exception e) {
+             javax.swing.JOptionPane.showMessageDialog(this, "Verifica los datos numéricos.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         // TODO add your handling code here:
+        int index = jComboBox5.getSelectedIndex();
+        if (index < jComboBox5.getItemCount() - 1) {
+            jComboBox5.setSelectedIndex(index + 1);
+            jButton5.doClick(); // Clic fantasma automático a "Buscar"
+        }
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
         // TODO add your handling code here:
+        int index = jComboBox5.getSelectedIndex();
+        if (index > 0) {
+            jComboBox5.setSelectedIndex(index - 1);
+            jButton5.doClick(); // Clic fantasma automático a "Buscar"
+        }
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
         // TODO add your handling code here:
+        if (jComboBox5.getSelectedItem() == null) return;
+        
+        int idBusqueda = Integer.parseInt(jComboBox5.getSelectedItem().toString());
+        Nodo<Ingredientes> actual = this.inicio.getModeloInventario().getListaIngredientes().getLista();
+        
+        while (actual != null) {
+            if (actual.getValor().getIdIngrediente() == idBusqueda) {
+                // CARGAMOS LOS TEXTOS
+                jTextField7.setText(actual.getValor().getNombre());
+                jTextField8.setText(String.valueOf(actual.getValor().getCantDisponible()));
+                jTextField9.setText(String.valueOf(actual.getValor().getCantAUtilizar()));
+                jTextField10.setText(actual.getValor().getActualizado());
+                
+                // CARGAMOS LAS UNIDADES EN LOS COMBOBOX
+                // Esto hará que el ComboBox salte visualmente a "kg", "L", o lo que tenga guardado
+                jComboBox3.setSelectedItem(actual.getValor().getUnidadDisponible());
+                jComboBox4.setSelectedItem(actual.getValor().getUnidadUso());
+                
+                break;
+            }
+            actual = actual.getSig();
+        }
     }//GEN-LAST:event_jButton5ActionPerformed
+
+    private void jMenu2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jMenu2MouseClicked
+        // TODO add your handling code here:
+        if (this.barista != null) {
+            MenuBarista menuB = new MenuBarista(this.inicio, this.barista);
+            abrirVentana(menuB);
+        } 
+        else if (this.admin != null) {
+            MenuAdmin menuA = new MenuAdmin(this.inicio, this.admin); // Cambia MenuAdmin al nombre real de tu clase
+            abrirVentana(menuA);
+        }
+    }//GEN-LAST:event_jMenu2MouseClicked
+
+    private void jComboBox5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox5ActionPerformed
+        // TODO add your handling code here:
+        jButton5.doClick();
+    }//GEN-LAST:event_jComboBox5ActionPerformed
 
     /**
      * @param args the command line arguments
      */
 
+    private void abrirVentana(javax.swing.JInternalFrame ventana) {
+        Diseño.inicializar(ventana); 
+        this.inicio.getJdesk().add(ventana);
+        ventana.setVisible(true);
+        Diseño.inicializarInternal(this.inicio, this.inicio.getJdesk(), ventana);
+        this.dispose(); // Cierra la ventana actual
+    }
+    private void configurarCombosYBotones() {
+        // Configuramos las unidades de medida (puedes cambiarlas a tu gusto)
+        String[] unidades = {"L", "ml", "kg", "g", "pz"};
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(unidades));
+        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(unidades));
+        jComboBox3.setModel(new javax.swing.DefaultComboBoxModel<>(unidades));
+        jComboBox4.setModel(new javax.swing.DefaultComboBoxModel<>(unidades));
+        
+        // Corregimos el texto del botón 2 que decía "Agregar" en la pestaña "Modificar"
+        jButton2.setText("Guardar"); 
+    }
+
+    private void cargarIDs() {
+        jComboBox5.removeAllItems(); // Limpiamos la lista
+        
+        // Recorremos la lista enlazada de tu inventario
+        Nodo<Ingredientes> actual = this.inicio.getModeloInventario().getListaIngredientes().getLista();
+        while (actual != null) {
+            // Añadimos el ID al combo box
+            jComboBox5.addItem(String.valueOf(actual.getValor().getIdIngrediente()));
+            actual = actual.getSig();
+        }
+        
+        // --- LA MAGIA: Auto-cargar el primer elemento ---
+        if (jComboBox5.getItemCount() > 0) {
+            jComboBox5.setSelectedIndex(0); // Selecciona el primero de la lista
+            jButton5.doClick(); // Presiona el botón "Buscar" por ti para llenar los datos
+        } else {
+            // Si no hay ingredientes, limpiamos las cajas grises
+            jTextField7.setText(""); jTextField8.setText(""); 
+            jTextField9.setText(""); jTextField10.setText("");
+        }
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;

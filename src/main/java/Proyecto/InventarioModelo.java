@@ -17,9 +17,10 @@ public class InventarioModelo {
     }
 
     private void cargarDatosDePrueba() {
-        listaIngredientes.agregarNodo(new Ingredientes(1, "Café de especialidad", 5000.0, 0.0, "15/06/2026"));
-        listaIngredientes.agregarNodo(new Ingredientes(2, "Leche deslactosada", 20.0, 0.0, "15/06/2026"));
-        listaIngredientes.agregarNodo(new Ingredientes(3, "Jarabe de vainilla", 5.0, 0.0, "15/06/2026"));
+        // AÑADIMOS LAS UNIDADES ("g", "L", "ml", etc.) A LOS DATOS DE PRUEBA
+        listaIngredientes.agregarNodo(new Ingredientes(1, "Café de especialidad", 5000.0, "g", 0.0, "g", "15/06/2026"));
+        listaIngredientes.agregarNodo(new Ingredientes(2, "Leche deslactosada", 20.0, "L", 0.0, "ml", "15/06/2026"));
+        listaIngredientes.agregarNodo(new Ingredientes(3, "Jarabe de vainilla", 5.0, "L", 0.0, "ml", "15/06/2026"));
     }
 
     public Lista<Ingredientes> getListaIngredientes() {
