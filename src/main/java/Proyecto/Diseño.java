@@ -210,16 +210,73 @@ public class Diseño {
             btn.setText("🔍");
         }
     }
-    public static void formatearPestañas(javax.swing.JTabbedPane tabbedPane, javax.swing.JPanel... paneles) {
-        java.awt.Color colorVino = new java.awt.Color(69, 21, 27);
-        java.awt.Color colorCrema = new java.awt.Color(251, 222, 156);
+    public static void formatearPestañas(javax.swing.JTabbedPane tab, String rutaImagen, javax.swing.JPanel... paneles) {
         java.awt.Color colorRosa = new java.awt.Color(234, 157, 174);
-        tabbedPane.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14));
-        tabbedPane.setBackground(colorCrema);
-        tabbedPane.setForeground(colorVino);
+        
+        // 1. EL TRUCO DE CRISTAL: Hacemos los paneles transparentes
+        // Al ser transparentes, dejarán ver el diseño de burbujas y el rosa que pondremos de fondo
         for (javax.swing.JPanel panel : paneles) {
-            panel.setBackground(colorRosa);
+            panel.setOpaque(false);
         }
+
+        tab.setOpaque(false); 
+        
+        // 2. Control total del lienzo
+        tab.setUI(new javax.swing.plaf.basic.BasicTabbedPaneUI() {
+            java.net.URL url = Diseño.class.getResource(rutaImagen);
+            java.awt.Image imagen = (url != null) ? new javax.swing.ImageIcon(url).getImage() : null;
+
+            @Override
+            public void paint(java.awt.Graphics g, javax.swing.JComponent c) {
+                // A) Pintamos TODO el recuadro de rosa primero
+                g.setColor(colorRosa);
+                g.fillRect(0, 0, c.getWidth(), c.getHeight());
+
+                // B) Pintamos las burbujas desde arriba hasta donde queramos (ej. 180 píxeles)
+                // Esto cubrirá la zona de las pestañas Y el inicio del formulario
+                if (imagen != null) {
+                    g.drawImage(imagen, 0, 0, c.getWidth(), 180, c);
+                }
+                
+                // C) Dejamos que Java dibuje las pestañas y los campos de texto encima del fondo
+                super.paint(g, c);
+            }
+
+            // D) Pestañas de color BLANCO SÓLIDO para que destaquen
+            @Override
+            protected void paintTabBackground(java.awt.Graphics g, int tabPlacement, int tabIndex, int x, int y, int w, int h, boolean isSelected) {
+                // Si la seleccionas es blanca, si no, un blanco muy ligerito
+                g.setColor(isSelected ? java.awt.Color.WHITE : new java.awt.Color(245, 245, 245));
+                g.fillRect(x, y, w, h);
+            }
+
+            // E) Borde cuadrado negro (como tu diseño)
+            @Override
+            protected void paintTabBorder(java.awt.Graphics g, int tabPlacement, int tabIndex, int x, int y, int w, int h, boolean isSelected) {
+                g.setColor(java.awt.Color.BLACK);
+                g.drawRect(x, y, w, h);
+            }
+
+            // F) Borramos la línea que rodea el formulario
+            @Override
+            protected void paintContentBorder(java.awt.Graphics g, int tabPlacement, int selectedIndex) {
+                // Vacío para que quede limpio
+            }
+
+            // G) Letras Negras y en Negrita para las pestañas
+            @Override
+            protected void paintText(java.awt.Graphics g, int tabPlacement, java.awt.Font font, java.awt.FontMetrics metrics, int tabIndex, String title, java.awt.Rectangle textRect, boolean isSelected) {
+                g.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14));
+                g.setColor(java.awt.Color.BLACK);
+                super.paintText(g, tabPlacement, font, metrics, tabIndex, title, textRect, isSelected);
+            }
+            
+            // H) Tamaño de las pestañas (Margen interno para hacerlas más anchas)
+            @Override
+            protected java.awt.Insets getTabInsets(int tabPlacement, int tabIndex) {
+                return new java.awt.Insets(8, 25, 8, 25);
+            }
+        });
     }
     public static void formatearEtiquetasFormulario(javax.swing.JLabel titulo, javax.swing.JLabel... campos) {
         java.awt.Color colorVino = new java.awt.Color(69, 21, 27);
@@ -275,6 +332,7 @@ public class Diseño {
             javax.swing.BorderFactory.createEmptyBorder(5, 20, 5, 20)
         ));
     }
+    
     public static void formatearTabla(javax.swing.JTable tabla) {
         Color colorCabeceraBG = new Color(69, 21, 27);   // #45151B (Vino)
         Color colorCabeceraFG = new Color(251, 222, 156); // #FBDE9C (Crema para texto del header)
