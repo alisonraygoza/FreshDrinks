@@ -9,7 +9,7 @@ package Proyecto;
  * @author Uriel
  */
 public class Inicio extends javax.swing.JFrame {
-    
+    private InventarioModelo modeloInventario;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Inicio.class.getName());
     
 
@@ -17,8 +17,9 @@ public class Inicio extends javax.swing.JFrame {
      * Creates new form Inicio
      */
     public Inicio() {
+        this.modeloInventario = new InventarioModelo();
         initComponents();
-    
+        
         IniciarSesion ventana = new IniciarSesion(this);
         Diseño.inicializar(ventana);
         
@@ -58,6 +59,13 @@ public class Inicio extends javax.swing.JFrame {
         Diseño.inicializarInternal(this, jdesk, menucajero);
     }
     
+    public javax.swing.JDesktopPane getJdesk() {
+        return jdesk;
+    }
+    
+    public InventarioModelo getModeloInventario() {
+        return modeloInventario;
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.

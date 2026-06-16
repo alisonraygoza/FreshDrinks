@@ -9,8 +9,8 @@ package Proyecto;
  *
  * @author Uriel
  */
-public class Lista {
-    private Nodo lista;
+public class Lista<T> {
+    private Nodo<T> lista;
     private int cantNodos;
     
     public Lista(){
@@ -18,29 +18,26 @@ public class Lista {
         cantNodos = 0;
     }
     
-    public void agregarNodo(int v){
-        Nodo nuevo = new Nodo(v,null);
+    public void agregarNodo(T v){
+        Nodo<T> nuevo = new Nodo<>(v, null);
         
         if(lista == null){
             lista = nuevo;
-        }
-        else{
-            Nodo aux = lista;
-            
+        } else {
+            Nodo<T> aux = lista;
             while(aux.getSig() != null){
                 aux = aux.getSig();
             }
-            
             aux.setSig(nuevo);
         }
         cantNodos++;
     }
     
-    public void borrarnodo(int v){
-        Nodo aux = lista;
-        Nodo ant = null;
+    public void borrarnodo(T v){
+        Nodo<T> aux = lista;
+        Nodo<T> ant = null;
         
-        while(aux != null && aux.getValor() != v){
+        while(aux != null && !aux.getValor().equals(v)){
             ant = aux;
             aux = aux.getSig();
         }
@@ -48,42 +45,37 @@ public class Lista {
         if(aux != null){
             if(ant != null){
                 ant.setSig(aux.getSig());
-            }
-            else{
+            } else {
                 lista = aux.getSig();
             }
-            System.out.println("El valor "+aux.getValor()+" ha sido borrado de la lista");
+            System.out.println("El valor ha sido borrado de la lista");
+            cantNodos--;
+        } else {
+            System.out.println("El valor a eliminar no está en la lista");
         }
-        else{
-            System.out.println("El valor a eliminar: "+v+" No está en la lista");
-        }
-        
     }
     
     public String recorrer(){
-    
-    if(lista == null){
-        return "La lista está vacía";
+        if(lista == null){
+            return "La lista está vacía";
+        }
+        
+        Nodo<T> aux = lista;
+        String datos = "";
+        
+        while(aux != null){
+            datos += aux.getValor().toString() + " , ";
+            aux = aux.getSig();
+        }
+        
+        return datos;
     }
-    
-    Nodo aux = lista;
-    String datos = "";
-    
-    while(aux != null){
-        datos += aux.getValor() + " , ";
-        aux = aux.getSig();
-    }
-    
-    return datos;
-    
-    }
-    
 
-    public Nodo getLista() {
+    public Nodo<T> getLista() {
         return lista;
     }
 
-    public void setLista(Nodo lista) {
+    public void setLista(Nodo<T> lista) {
         this.lista = lista;
     }
 
@@ -94,6 +86,4 @@ public class Lista {
     public void setCantNodos(int cantNodos) {
         this.cantNodos = cantNodos;
     }
-    
-    
 }

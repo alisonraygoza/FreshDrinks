@@ -94,9 +94,19 @@ public class MenuBarista extends javax.swing.JInternalFrame {
         jmenu3.setText("Inventario");
 
         jMenuItem5.setText("Ver Inventario");
+        jMenuItem5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItem5ActionPerformed(evt);
+            }
+        });
         jmenu3.add(jMenuItem5);
 
         jMenuItem6.setText("Agregar y Modificar");
+        jMenuItem6.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItem6ActionPerformed(evt);
+            }
+        });
         jmenu3.add(jMenuItem6);
 
         jmenubar.add(jmenu3);
@@ -120,6 +130,26 @@ public class MenuBarista extends javax.swing.JInternalFrame {
     private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jMenuItem1ActionPerformed
+
+    private void jMenuItem5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem5ActionPerformed
+        // TODO add your handling code here:
+        VerInventario ventanaInventario = new VerInventario(this.inicio, this.barista);
+        Diseño.inicializar(ventanaInventario);
+        this.inicio.getJdesk().add(ventanaInventario);
+        ventanaInventario.setVisible(true);
+        Diseño.inicializarInternal(this.inicio, this.inicio.getJdesk(), ventanaInventario);
+        this.dispose();
+    }//GEN-LAST:event_jMenuItem5ActionPerformed
+
+    private void jMenuItem6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem6ActionPerformed
+        // TODO add your handling code here:
+        GestionInventario ventanaGestion = new GestionInventario(this.inicio, this.barista);
+        Diseño.inicializar(ventanaGestion);
+        this.inicio.getJdesk().add(ventanaGestion);
+        ventanaGestion.setVisible(true);
+        Diseño.inicializarInternal(this.inicio, this.inicio.getJdesk(), ventanaGestion);
+        this.dispose();
+    }//GEN-LAST:event_jMenuItem6ActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

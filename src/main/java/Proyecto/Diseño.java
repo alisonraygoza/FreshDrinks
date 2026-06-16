@@ -163,6 +163,159 @@ public class Diseño {
         gbc.gridy = filaActual++;
         panel.add(componente, gbc);
     }
-    
-    
+    public static void formatearBarraBusqueda(javax.swing.JPanel panel, javax.swing.JLabel lbl, javax.swing.JTextField txt, javax.swing.JButton btn) {
+        java.awt.Color colorVino = new java.awt.Color(69, 21, 27);
+        java.awt.Color colorCrema = new java.awt.Color(251, 222, 156);
+        java.awt.Font fuente = new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 15);
+
+        if (panel != null) {
+            panel.setOpaque(false);
+            panel.setUI(new javax.swing.plaf.basic.BasicPanelUI() {
+                @Override
+                public void paint(java.awt.Graphics g, javax.swing.JComponent c) {
+                    java.awt.Graphics2D g2 = (java.awt.Graphics2D) g.create();
+                    g2.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
+                    g2.setColor(colorVino);
+                    g2.fillRoundRect(0, 0, c.getWidth(), c.getHeight(), 30, 30);
+                    g2.dispose();
+                    super.paint(g, c);
+                }
+            });
+        }
+
+        if (lbl != null) {
+            lbl.setForeground(colorCrema);
+            lbl.setFont(fuente);
+        }
+
+        if (txt != null) {
+            txt.setOpaque(false); 
+            txt.setBackground(new java.awt.Color(0, 0, 0, 0));
+            txt.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, colorCrema)); 
+            txt.setForeground(colorCrema);
+            txt.setFont(fuente);
+            txt.setCaretColor(colorCrema);
+        }
+
+        if (btn != null) {
+            btn.setOpaque(false);
+            btn.setBackground(new java.awt.Color(0, 0, 0, 0));
+            btn.setContentAreaFilled(false);
+            btn.setBorderPainted(false);
+            btn.setFocusPainted(false);
+            btn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+            
+            btn.setForeground(colorCrema);
+            btn.setFont(new java.awt.Font("Segoe UI Emoji", java.awt.Font.PLAIN, 18));
+            btn.setText("🔍");
+        }
+    }
+    public static void formatearPestañas(javax.swing.JTabbedPane tabbedPane, javax.swing.JPanel... paneles) {
+        java.awt.Color colorVino = new java.awt.Color(69, 21, 27);
+        java.awt.Color colorCrema = new java.awt.Color(251, 222, 156);
+        java.awt.Color colorRosa = new java.awt.Color(234, 157, 174);
+        tabbedPane.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14));
+        tabbedPane.setBackground(colorCrema);
+        tabbedPane.setForeground(colorVino);
+        for (javax.swing.JPanel panel : paneles) {
+            panel.setBackground(colorRosa);
+        }
+    }
+    public static void formatearEtiquetasFormulario(javax.swing.JLabel titulo, javax.swing.JLabel... campos) {
+        java.awt.Color colorVino = new java.awt.Color(69, 21, 27);
+        
+        if (titulo != null) {
+            titulo.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 26));
+            titulo.setForeground(colorVino);
+        }
+        
+        for (javax.swing.JLabel label : campos) {
+            label.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 16));
+            label.setForeground(colorVino);
+        }
+    }
+
+    public static void formatearEntradasFormulario(java.awt.Component... componentes) {
+        java.awt.Color colorGrisInput = new java.awt.Color(215, 215, 215);
+        java.awt.Color colorVino = new java.awt.Color(69, 21, 27);
+        java.awt.Font fuente = new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14);
+
+        for (java.awt.Component comp : componentes) {
+            comp.setBackground(colorGrisInput);
+            comp.setForeground(colorVino);
+            comp.setFont(fuente);
+
+            if (comp instanceof javax.swing.JTextField) {
+                javax.swing.JTextField txt = (javax.swing.JTextField) comp;
+                txt.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                    new javax.swing.border.LineBorder(colorGrisInput, 6, true),
+                    javax.swing.BorderFactory.createEmptyBorder(0, 5, 0, 5)
+                ));
+            }
+            
+            if (comp instanceof javax.swing.JComboBox) {
+                javax.swing.JComboBox<?> combo = (javax.swing.JComboBox<?>) comp;
+                combo.setBorder(javax.swing.BorderFactory.createLineBorder(colorGrisInput, 1));
+            }
+        }
+    }
+
+    public static void formatearBotonFormulario(javax.swing.JButton boton) {
+        java.awt.Color colorVino = new java.awt.Color(69, 21, 27);
+        java.awt.Color colorCrema = new java.awt.Color(251, 222, 156);
+
+        boton.setBackground(colorVino);
+        boton.setForeground(colorCrema);
+        boton.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 16));
+        boton.setFocusPainted(false);
+        boton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        
+        boton.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+            new javax.swing.border.LineBorder(colorVino, 4, true),
+            javax.swing.BorderFactory.createEmptyBorder(5, 20, 5, 20)
+        ));
+    }
+    public static void formatearTabla(javax.swing.JTable tabla) {
+        Color colorCabeceraBG = new Color(69, 21, 27);   // #45151B (Vino)
+        Color colorCabeceraFG = new Color(251, 222, 156); // #FBDE9C (Crema para texto del header)
+        Color colorFilaPar    = new Color(251, 222, 156); // #FBDE9C (Crema)
+        Color colorFilaImpar  = new Color(249, 146, 86);  // #F99256 (Naranja)
+        Color colorSeleccion  = new Color(234, 157, 174); // #EA9DAE (Rosa)
+        
+        tabla.setRowHeight(35);
+        tabla.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13));
+        tabla.setForeground(Color.BLACK);
+        tabla.setSelectionBackground(colorSeleccion);
+        tabla.setSelectionForeground(Color.BLACK);
+        tabla.setShowGrid(true);
+        tabla.setGridColor(colorCabeceraBG);
+
+        tabla.getTableHeader().setDefaultRenderer(new javax.swing.table.DefaultTableCellRenderer() {
+            @Override
+            public java.awt.Component getTableCellRendererComponent(javax.swing.JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+                java.awt.Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+                c.setBackground(colorCabeceraBG);
+                c.setForeground(colorCabeceraFG);
+                c.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 15));
+                ((javax.swing.JLabel) c).setHorizontalAlignment(javax.swing.JLabel.CENTER);
+                return c;
+            }
+        });
+
+        tabla.setDefaultRenderer(Object.class, new javax.swing.table.DefaultTableCellRenderer() {
+            @Override
+            public java.awt.Component getTableCellRendererComponent(javax.swing.JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+                java.awt.Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+                ((javax.swing.JLabel) c).setHorizontalAlignment(javax.swing.JLabel.CENTER);
+                if (!isSelected) {
+                    if (row % 2 == 0) {
+                        c.setBackground(colorFilaPar);
+                    } else {
+                        c.setBackground(colorFilaImpar);
+                    }
+                }
+                return c;
+            }
+        });
+    }
 }
