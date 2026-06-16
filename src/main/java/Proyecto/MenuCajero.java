@@ -110,6 +110,12 @@ public class MenuCajero extends javax.swing.JInternalFrame {
 
     private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
         // TODO add your handling code here:
+        GestionVentas ventanaGestion = new GestionVentas(this.inicio, this.cajero);
+        Diseño.inicializar(ventanaGestion);
+        this.inicio.getJdesk().add(ventanaGestion);
+        ventanaGestion.setVisible(true);
+        Diseño.inicializarInternal(this.inicio, this.inicio.getJdesk(), ventanaGestion);
+        this.dispose();
     }//GEN-LAST:event_jMenuItem1ActionPerformed
 
 

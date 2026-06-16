@@ -7,6 +7,7 @@ package Proyecto;
 import java.awt.event.KeyEvent;
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -14,16 +15,19 @@ import javax.swing.JLabel;
  */
 public class GestionVentas extends javax.swing.JInternalFrame {
 
+    private Cajero cajero;
+    private Administrador admin;
     Inicio inicio; 
-    Cajero c;
-    Double totalVenta; 
+    Double totalVenta = 0.0; 
+    private VentasModelo ventasModelo = new VentasModelo();
+    private Venta ventaActual = new Venta(this.cajero);
     /**
      * Creates new form GestionVentas
      */
     public GestionVentas(Inicio inicio, Cajero cajero) {
         initComponents();
         this.inicio = inicio;
-        this.c = cajero;
+        this.cajero = cajero;
         setBorder(BorderFactory.createEmptyBorder());       
         Diseño.inicializar(this);       
         Diseño.inicializarmenubar(JMBmenu, getClass(), "Cajero");
@@ -196,24 +200,21 @@ public class GestionVentas extends javax.swing.JInternalFrame {
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(JLBcajero)
                                 .addGap(210, 210, 210))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(jLabel7)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(JLBtotal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(jPanel1Layout.createSequentialGroup()
+                                    .addComponent(jLabel7)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                    .addComponent(JLBtotal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addGroup(jPanel1Layout.createSequentialGroup()
+                                    .addComponent(jLabel6)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                    .addComponent(JTFprecio))
+                                .addComponent(JCBpedido, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGroup(jPanel1Layout.createSequentialGroup()
+                                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                         .addComponent(jLabel5)
-                                        .addGap(0, 0, Short.MAX_VALUE))
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(jLabel6)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(JTFprecio))
-                                    .addComponent(JCBpedido, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(JBTagregar)
-                                        .addGap(0, 0, Short.MAX_VALUE)))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
+                                        .addComponent(JBTagregar))
+                                    .addGap(0, 0, Short.MAX_VALUE))))
                         .addGap(55, 55, 55)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 337, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -231,10 +232,10 @@ public class GestionVentas extends javax.swing.JInternalFrame {
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jLabel2)
+                    .addComponent(JTFnombre, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(JTFid)
-                        .addComponent(jLabel3)
-                        .addComponent(JTFnombre, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(jLabel3)))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5)
@@ -242,12 +243,12 @@ public class GestionVentas extends javax.swing.JInternalFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(JCBpedido, javax.swing.GroupLayout.PREFERRED_SIZE, 0, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(23, 23, 23)
+                        .addComponent(JCBpedido, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(9, 9, 9)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel6)
                             .addComponent(JTFprecio, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(JBTagregar)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -261,7 +262,7 @@ public class GestionVentas extends javax.swing.JInternalFrame {
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(JBTregistrar)
-                .addContainerGap(42, Short.MAX_VALUE))
+                .addContainerGap(48, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Agregar", jPanel1);
@@ -320,14 +321,78 @@ public class GestionVentas extends javax.swing.JInternalFrame {
 
     private void JBTregistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JBTregistrarActionPerformed
         // TODO add your handling code here:
+        if (ventaActual.getPrimerPedido() == null) {
+            JOptionPane.showMessageDialog(this, "No puedes registrar una venta sin pedidos.");
+            return;
+        }
+
+        String nombreCliente = JTFnombre.getText().trim();
+        if (nombreCliente.isEmpty()) {
+            nombreCliente = "Público General"; 
+        }
+
+        String metodoPago = JCBmetodo.getSelectedItem().toString(); 
+
+        ventaActual.setNombre(nombreCliente);
+        ventaActual.setMetodoPago(metodoPago);
+
+        ventasModelo.registrarVenta(ventaActual);
+
+        javax.swing.JOptionPane.showMessageDialog(this, "¡Venta registrada con éxito!\nID Asignado: " + ventaActual.getId());
+
+        limpiarFormulario();
     }//GEN-LAST:event_JBTregistrarActionPerformed
 
+    public void limpiarFormulario() {
+        ventaActual = new Venta(0, "", "Tarjeta", null); 
+        JTFid.setText("");
+        JTFnombre.setText("");
+        JTFprecio.setText("");
+        JTAdetalles.setText("");
+        JLBtotal.setText("$0");
+        JCBmetodo.setSelectedIndex(0);
+        JCBpedido.setSelectedIndex(0);
+    }
     private void JBTagregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JBTagregarActionPerformed
         // TODO add your handling code here:
-        
-        
+        try {
+            if (JTFprecio.getText().trim().isEmpty()) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Por favor, ingresa el precio de la bebida.");
+                return;
+            }
+
+            String nombreBebida = JCBpedido.getSelectedItem().toString(); 
+            float precio = Float.parseFloat(JTFprecio.getText().trim());
+            int cantidad = 1;
+
+            totalVenta += precio; 
+            Pedido nuevoPedido = new Pedido(nombreBebida, precio, cantidad);
+            ventaActual.agregarPedido(nuevoPedido);
+
+            actualizarTextAreaDetalles();
+
+            float totalTemporal = ventasModelo.calcularTotalVenta(ventaActual);
+            JLBtotal.setText("$" + totalTemporal);
+            
+
+            JTFprecio.setText("");
+            
+            actualizarTextAreaDetalles();
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "El precio debe ser un número válido.");
+        }
     }//GEN-LAST:event_JBTagregarActionPerformed
 
+    private void actualizarTextAreaDetalles() {
+    JTAdetalles.setText(""); 
+    Pedido actual = ventaActual.getPrimerPedido();
+    
+    while (actual != null) {
+        String nombre = actual.getBebida(); 
+        JTAdetalles.append(actual.getCantidad() + "x " + nombre + " - $" + actual.getPrecio() + "\n");
+        actual = actual.getSig(); 
+    }
+}
     private void JTFidKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_JTFidKeyPressed
         // TODO add your handling code here:
         char enter = (char) evt.getExtendedKeyCode();
